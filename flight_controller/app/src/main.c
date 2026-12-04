@@ -306,13 +306,6 @@ static void uart_consumer(void *arg1,  void *arg2, void *arg3) {
                     k_msgq_put(&event_msgq, &control_event, K_NO_WAIT);
                     printk("UART: ABORT\n");
                     break;
-                case 'B':
-                    static const system_events_t error_event = ERROR;
-                    k_msgq_put(&event_msgq, &error_event, K_NO_WAIT);
-                    printk("UART: ABORT\n");
-                    // static const command_t cmd = DOWN;
-                    // ring_buf_put(&command_queue, (uint8_t*)&cmd, sizeof(command_t));
-                    break;
                 default:
                     printk("UART: UNKNOWN '%c'\n", c);
             }
