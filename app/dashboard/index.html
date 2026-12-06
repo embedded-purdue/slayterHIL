@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test Automation</title>
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/renderers/CSS2DRenderer.js"></script>
@@ -43,6 +43,14 @@
                         </li>
                     </ul>
                 </div>
+            </div>
+            <div class="sidebar-section">
+                <h3>Live</h3>
+                <ul class="all-tests-subnav">
+                    <li>
+                        <button type="button" class="nav-sub-link" data-panel="dut-telemetry">DUT Telemetry</button>
+                    </li>
+                </ul>
             </div>
         </aside>
       
@@ -294,6 +302,52 @@
                 </section>
             </div>
 
+            <!-- Live DUT Telemetry (fed by app/dashboard/dut_telemetry.py via server.py) -->
+            <div id="panel-dut-telemetry" class="workspace-panel">
+                <section class="input-section">
+                    <div class="dut-header">
+                        <div>
+                            <h2>DUT Telemetry</h2>
+                            <p class="section-subtitle">What the flight controller thinks is happening, read live from its USB serial console (port: <span id="dutPort">—</span>).</p>
+                        </div>
+                        <div class="dut-status"><span id="dutStatusDot" class="dut-status-dot waiting"></span><span id="dutStatusText">Waiting for DUT telemetry…</span></div>
+                    </div>
+
+                    <div class="dut-grid">
+                        <div class="dut-card">
+                            <div class="dut-card-title">Attitude</div>
+                            <div class="dut-attitude-row"><span class="dut-label">Pitch</span><span class="dut-value" id="dutPitch">—</span><span class="dut-sp" id="dutPitchSp"></span></div>
+                            <div class="dut-attitude-row"><span class="dut-label">Roll</span><span class="dut-value" id="dutRoll">—</span><span class="dut-sp" id="dutRollSp"></span></div>
+                            <div class="dut-attitude-row"><span class="dut-label">Yaw</span><span class="dut-value" id="dutYaw">—</span><span class="dut-sp"></span></div>
+                        </div>
+
+                        <div class="dut-card">
+                            <div class="dut-card-title">Altitude <span class="dut-tag" id="dutAltOff" style="display:none">LiDAR off</span></div>
+                            <div class="dut-big" id="dutAlt">—</div>
+                            <div class="dut-sp" id="dutAltSp"></div>
+                            <div class="dut-meta">RC commands received: <span id="dutRcCount">—</span></div>
+                            <div class="dut-meta">DUT uptime: <span id="dutDutTime">—</span></div>
+                        </div>
+
+                        <div class="dut-card">
+                            <div class="dut-card-title">Motor mix (PWM duty)</div>
+                            <div class="dut-motors">
+                                <div class="dut-motor"><div class="dut-motor-bar"><div class="dut-motor-fill" id="dutMotorFillFL"></div></div><div class="dut-motor-val" id="dutMotorValFL">—</div><div class="dut-motor-name">FL</div></div>
+                                <div class="dut-motor"><div class="dut-motor-bar"><div class="dut-motor-fill" id="dutMotorFillFR"></div></div><div class="dut-motor-val" id="dutMotorValFR">—</div><div class="dut-motor-name">FR</div></div>
+                                <div class="dut-motor"><div class="dut-motor-bar"><div class="dut-motor-fill" id="dutMotorFillBL"></div></div><div class="dut-motor-val" id="dutMotorValBL">—</div><div class="dut-motor-name">BL</div></div>
+                                <div class="dut-motor"><div class="dut-motor-bar"><div class="dut-motor-fill" id="dutMotorFillBR"></div></div><div class="dut-motor-val" id="dutMotorValBR">—</div><div class="dut-motor-name">BR</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dut-log-header">
+                        <div class="dut-card-title">DUT console</div>
+                        <button type="button" class="clear-btn" id="dutLogClear">Clear</button>
+                    </div>
+                    <div class="dut-log" id="dutLog"></div>
+                </section>
+            </div>
+
             <!-- Flight Path History Section -->
             <section class="history-section">
                 <div class="history-header">
@@ -309,6 +363,7 @@
         </main>
     </div>
     
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
+    <script src="dut_panel.js?v=1"></script>
 </body>
 </html>

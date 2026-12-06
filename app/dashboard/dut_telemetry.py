@@ -33,17 +33,20 @@ TELEMETRY_RE = re.compile(
 FAKE_LINES = [
     '*** Booting Zephyr OS ***',
     'BNO consumer thread started',
-    '[00:00:01.000] P: 0.00 R: 0.00 Y: 0.00 | sp P: 0.00 R: 0.00 | alt:0mm sp:0(off) | rx:0 | mix FL:0 FR:0 BL:0 BR:0',
-    '[00:00:01.500] P: 2.50 R:-1.25 Y: 10.00 | sp P: 0.00 R: 0.00 | alt:950mm sp:1000 | rx:1 | mix FL:130 FR:110 BL:128 BR:112',
-    '[00:00:02.000] P: 1.10 R:-0.40 Y: 10.20 | sp P: 0.00 R: 0.00 | alt:990mm sp:1000 | rx:1 | mix FL:122 FR:118 BL:121 BR:119',
+    'LiDAR consumer thread started',
+    '[0:00:07.489] P:-0.11 R: 0.51 Y: 0.10 | sp P: 0.00 R: 0.00 | alt:0mm sp:0(off) | rx:0 | mix FL:44 FR:46 BL:54 BR:56',
+    '[0:00:07.990] P: 0.44 R: 0.27 Y: 3.53 | sp P: 0.00 R: 0.00 | alt:950mm sp:1000 | rx:1 | mix FL:45 FR:55 BL:45 BR:55',
+    '[0:00:08.491] P: 1.30 R:-0.33 Y: 3.54 | sp P: 0.00 R: 0.00 | alt:980mm sp:1000 | rx:1 | mix FL:43 FR:63 BL:37 BR:57',
+    '[0:00:08.992] P:-1.61 R:-0.25 Y: 3.57 | sp P: 0.00 R: 0.00 | alt:995mm sp:1000 | rx:1 | mix FL:65 FR:39 BL:61 BR:35',
     'Failed to get LiDAR data: -5',
+    '[0:00:09.493] P: 0.05 R: 0.05 Y: 3.31 | sp P: 0.00 R: 0.00 | alt:1001mm sp:1000 | rx:2 | mix FL:50 FR:50 BL:50 BR:50',
 ]
 
 
 def _fx(m, i):
     """Rebuild a float from the (sign, whole, frac) groups starting at group index i."""
     sign, whole, frac = m.group(i), m.group(i + 1), m.group(i + 2)
-    value = int(whole) + int(frac) / 100.0
+    value = round(int(whole) + int(frac) / 100.0, 2)
     return -value if sign == '-' else value
 
 

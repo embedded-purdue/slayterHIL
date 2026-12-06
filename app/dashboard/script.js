@@ -1774,6 +1774,10 @@ class TestAutomationDashboard {
     handleServerMessage(message) {
         switch (message.type) {
             case 'log':
+                if (message.step === 'dut' || message.step === 'dut-serial') {
+                    // DUT console lines go to the DUT Telemetry panel (dut_panel.js).
+                    document.dispatchEvent(new CustomEvent('dut-log', { detail: message }));
+                }
                 this.addLogEntry(
                     message.timestamp || new Date().toLocaleTimeString('en-US', { hour12: false }),
                     message.level,
