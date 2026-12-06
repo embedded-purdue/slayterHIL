@@ -1774,6 +1774,10 @@ class TestAutomationDashboard {
     handleServerMessage(message) {
         switch (message.type) {
             case 'log':
+                if (message.step === 'dut' || message.step === 'dut-serial') {
+                    // DUT console lines go to the DUT Telemetry panel (dut_panel.js).
+                    document.dispatchEvent(new CustomEvent('dut-log', { detail: message }));
+                }
                 this.addLogEntry(
                     message.timestamp || new Date().toLocaleTimeString('en-US', { hour12: false }),
                     message.level,
@@ -1783,6 +1787,12 @@ class TestAutomationDashboard {
                 break;
             case 'status':
                 console.log('Status:', message.status);
+                break;
+            case 'dutTelemetry':
+                // Parsed DUT console line: attitude, setpoints, altitude, motor mix.
+                // Kept on the dashboard + re-emitted so any panel can listen for it.
+                this.latestDutTelemetry = message.data;
+                document.dispatchEvent(new CustomEvent('dut-telemetry', { detail: message.data }));
                 break;
             default:
                 break;
