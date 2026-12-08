@@ -1029,3 +1029,140 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #444;
 }
+
+
+/* ── DUT Telemetry panel (dut_panel.js) ─────────────────────────────── */
+.dut-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.dut-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.dut-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+.dut-status-dot.live { background: var(--accent-green); box-shadow: 0 0 6px var(--accent-green); }
+.dut-status-dot.stale { background: var(--accent-orange); }
+.dut-status-dot.off { background: var(--accent-red); }
+.dut-status-dot.waiting { background: var(--text-muted); }
+
+.dut-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dut-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.dut-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.dut-attitude-row {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.dut-attitude-row:last-child { border-bottom: none; }
+
+.dut-label { color: var(--text-secondary); font-size: 13px; }
+.dut-value { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; }
+.dut-sp { color: var(--text-muted); font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.dut-big { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 28px; margin-bottom: 4px; }
+.dut-meta { color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
+
+.dut-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(217, 119, 6, 0.15);
+    color: var(--accent-orange);
+    font-size: 10px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.dut-motors {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+}
+
+.dut-motor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.dut-motor-bar {
+    position: relative;
+    width: 26px;
+    height: 110px;
+    background: var(--bg-darker);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.dut-motor-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0%;
+    background: var(--accent-teal);
+    transition: height 0.25s ease-out;
+}
+
+.dut-motor-val { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+.dut-motor-name { color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+
+.dut-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.dut-log-header .dut-card-title { margin-bottom: 0; }
+
+.dut-log {
+    background: var(--bg-darker);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 12px;
+    height: 220px;
+    overflow-y: auto;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+.dut-log-line { white-space: pre-wrap; padding: 1px 0; }
+.dut-log-line.serial { color: var(--accent-orange); }
